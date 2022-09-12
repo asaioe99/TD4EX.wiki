@@ -26,11 +26,15 @@
 - scoreの桁あふれ(16bit)
 - バッファオーバーフロー？
 ```
-mov  A, 0b0001
 push A
+mov  A, 0b0001
 push A
 adds
 pop  A
+add  B, 0b0001
+jnc  0x05
+add  B, 0b0001
+jnc  0x05
 mov  B, A
 push A
 add  B, 0b0001
@@ -43,4 +47,4 @@ JMP  0x08
 上記実行により、scoreが書き換わることを確認
 
 # LCD高速化
-- クロック変更http://moparlab.sblo.jp/article/40501595.html
+- I2Cクロック変更http://moparlab.sblo.jp/article/40501595.html
