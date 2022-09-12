@@ -50,6 +50,9 @@ JMP  0x08
 - I2Cクロック変更
   - http://moparlab.sblo.jp/article/40501595.html
   - https://qazsedcftf.blogspot.com/2019/04/esp32arduinoi2c.html
+
+LiquidCrystal_I2C.cppの以下を書き換え
+
 ```c:LiquidCrystal_I2C.cpp
 void LiquidCrystal_I2C::init_priv()
 {
