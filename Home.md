@@ -50,3 +50,12 @@ JMP  0x08
 - I2Cクロック変更
   - http://moparlab.sblo.jp/article/40501595.html
   - https://qazsedcftf.blogspot.com/2019/04/esp32arduinoi2c.html
+```c:LiquidCrystal_I2C.cpp
+void LiquidCrystal_I2C::init_priv()
+{
+	Wire.begin();
+	Wire.setClock(400000); //これを追加
+	_displayfunction = LCD_4BITMODE | LCD_1LINE | LCD_5x8DOTS;
+	begin(_cols, _rows);  
+}
+```
