@@ -62,3 +62,6 @@ void LiquidCrystal_I2C::init_priv()
 	begin(_cols, _rows);  
 }
 ```
+
+# 実行速度の変更について
+pin14をhighにすると1Hzとなり、lowだと最高速度（現状30Hz）
