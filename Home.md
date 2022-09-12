@@ -47,4 +47,6 @@ JMP  0x08
 上記実行により、scoreが書き換わることを確認
 
 # LCD高速化
-- I2Cクロック変更http://moparlab.sblo.jp/article/40501595.html
+- I2Cクロック変更
+  - http://moparlab.sblo.jp/article/40501595.html
+  - https://qazsedcftf.blogspot.com/2019/04/esp32arduinoi2c.html
