@@ -51,7 +51,7 @@ JMP  0x08
   - http://moparlab.sblo.jp/article/40501595.html
   - https://qazsedcftf.blogspot.com/2019/04/esp32arduinoi2c.html
 
-LiquidCrystal_I2C.cpp（https://github.com/johnrickman/LiquidCrystal_I2C）の以下を書き換え
+LiquidCrystal_I2C.cpp(https://github.com/johnrickman/LiquidCrystal_I2C)の以下を書き換え
 
 ```c:LiquidCrystal_I2C.cpp
 void LiquidCrystal_I2C::init_priv()
