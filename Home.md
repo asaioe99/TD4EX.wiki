@@ -1,30 +1,34 @@
-# 命令セット
-|命令|2進表現|備考|
-|---|---|---|
-|ADD  A, Im | 0000 #### |             |
-|MOV  A, B  | 0001 ???? | B + ????    |
-|IN   A,[Im]| 0010 #### |             |
-|MOV  A, Im | 0011 #### |             |
-|MOV  B, A  | 0100 ???? | A + ????    |
-|ADD  B, Im | 0101 #### |             |
-|IN   B,[Im]| 0110 #### |             |
-|MOV  B, Im | 0111 #### |             |
-|PUSH A     | 1000 ???? | A + ????    |
-|OUT [A], Im| 1001 #### |             |
-|POP  A     | 1010 ???? | A + ????    |
-|OUT [Im], A| 1011 #### |             |
-|ADDS       | 1100 ???? | A + ????    |
-|JC   Im    | 1101 #### |             |
-|JNC  Im    | 1110 #### |             |
-|JMP  Im    | 1111 #### |             |
+# TD4EXとは
+TD4EXとは、[「CPUの創りかた」](https://www.amazon.co.jp/CPU%E3%81%AE%E5%89%B5%E3%82%8A%E3%81%8B%E3%81%9F-%E6%B8%A1%E6%B3%A2-%E9%83%81/dp/4839909865/ref=sr_1_1?adgrpid=55808225419&gclid=EAIaIQobChMI55mC3eeT-gIVmIjCCh0KoAjiEAAYASAAEgLTc_D_BwE&hvadid=618672914090&hvdev=c&hvlocphy=1009294&hvnetw=g&hvqmt=e&hvrand=938859018949069601&hvtargid=kwd-591544479989&hydadcr=15818_13600556&jp-ad-ap=0&keywords=cpu%E3%81%AE%E5%89%B5%E3%82%8A%E6%96%B9&qid=1663142261&sr=8-1) で紹介されているTD4のアーキテクチャを拡張したものです。具体的には、4bit×16個のRAMやスタックポインタ用のレジスタとそれに関連する4個の命令が追加されています。
 
-※OUT命令は、表記を統一するためにも入れ替える予定
+# 使用方法
+## 命令セット
+|命令|2進表現|備考|
+|-----------|-----------|-------------------------|
+|ADD  A, Im | 0000 #### | A = A + Im              |
+|MOV  A, B  | 0001 0000 | A = B                   |
+|IN   A,[Im]| 0010 #### | A = *Im                 |
+|MOV  A, Im | 0011 #### | A = Im                  |
+|MOV  B, A  | 0100 0000 | B = A                   |
+|ADD  B, Im | 0101 #### | B = B + Im              |
+|IN   B,[Im]| 0110 #### | B = *Im                 |
+|MOV  B, Im | 0111 #### | B = Im                  |
+|PUSH A     | 1000 0000 | *sp = A, sp--           |
+|OUT [A], Im| 1001 #### | *A = Im                 |
+|POP  A     | 1010 ???? | A = *(sp+1), sp++       |
+|OUT [Im], A| 1011 #### | *Im = A                 |
+|ADDS       | 1100 ???? | *(sp+1) += *(sp+2), sp++|
+|JC   Im    | 1101 #### | if (c_flag==1) pc = Im  |
+|JNC  Im    | 1110 #### | if (c_flag==0) pc = Im  |
+|JMP  Im    | 1111 #### | pc = Im                 |
+
+## 実行速度の変更について
+pin14をhighにすると1Hzとなり、lowだと最高速度（現状30Hz）
 
 # 不具合
-- setup()内「ready...」表示後に、一度LCD初期表示を行わなければならないが、それがない
-- LCD非表示設定の追加（記録計測用）
-- scoreの桁あふれ(16bit)
-- バッファオーバーフロー？
+- spの値に関する不具合（検証中）
+- ROMボードに関する不具合
+
 ```
 push A
 mov  A, 0b0001
@@ -44,9 +48,9 @@ push A         //上記命令に変更可
 JMP  0x08
 ```
 
-上記実行により、scoreが書き換わることを確認
+# 実装上の特徴
 
-# LCD高速化
+## LCD高速化
 - I2Cクロック変更
   - http://moparlab.sblo.jp/article/40501595.html
   - https://qazsedcftf.blogspot.com/2019/04/esp32arduinoi2c.html
@@ -63,5 +67,3 @@ void LiquidCrystal_I2C::init_priv()
 }
 ```
 
-# 実行速度の変更について
-pin14をhighにすると1Hzとなり、lowだと最高速度（現状30Hz）
