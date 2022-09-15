@@ -49,7 +49,9 @@ void LiquidCrystal_I2C::init_priv()
 ```
 
 # 競技方法
+0x00番地のRAMの最上位bitが1になると、"*"が表示され、動作が終了します。この動作終了までの実行ステップ数を得点として、より大きな得点を得ることが目的です。
 
+サンプル：50176点
 ```
 0x00 add  A, 0x01
 0x01 jnc  0x00
@@ -72,3 +74,9 @@ void LiquidCrystal_I2C::init_priv()
 # TD4EX2とは
 
 ROMボードの製作費用や不具合を圧縮し、LCD上でプログラミングできるように改良したもの。
+
+## 必要部品
+- arduino LED shield (https://www.amazon.co.jp/gp/product/B097JC2FSH/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
+- arduino Leonardo (https://www.amazon.co.jp/gp/product/B0786LJQ8K/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&psc=1)
+
+頑張れば１台1100円くらいで作れそう
