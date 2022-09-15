@@ -29,25 +29,6 @@ pin14をhighにすると1Hzとなり、lowだと最高速度（現状30Hz）
 - spの値に関する不具合（検証中）
 - ROMボードに関する不具合
 
-```
-push A
-mov  A, 0b0001
-push A
-adds
-pop  A
-add  B, 0b0001
-jnc  0x05
-add  B, 0b0001
-jnc  0x05
-mov  B, A
-push A
-add  B, 0b0001
-jnc  0x00
-mov  A, 0b0000 //push A, 1
-push A         //上記命令に変更可
-JMP  0x08
-```
-
 # 実装上の特徴
 
 ## LCD高速化
@@ -65,5 +46,26 @@ void LiquidCrystal_I2C::init_priv()
 	_displayfunction = LCD_4BITMODE | LCD_1LINE | LCD_5x8DOTS;
 	begin(_cols, _rows);  
 }
+```
+
+# 競技方法
+
+```
+0x00 add  A, 0x01
+0x01 jnc  0x00
+0x02 add  A, 0x01
+0x03 jnc  0x02
+0x04 add  A, 0x01  
+0x05 jnc  0x04
+0x06 add  A, 0x01
+0x07 jnc  0x06
+0x08 add  A, 0x01
+0x09 jnc  0x08
+0x0A add  A, 0x00
+0x0B add  A, 0x01
+0x0C jnc  0x0B
+0x0D add  B, 0x01
+0x0E jnc  0x01
+0x0F push A, 0x0F
 ```
 
