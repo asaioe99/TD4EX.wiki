@@ -69,3 +69,6 @@ void LiquidCrystal_I2C::init_priv()
 0x0F push A, 0x0F
 ```
 
+# TD4EX2とは
+
+ROMボードの製作費用や不具合を圧縮し、LCD上でプログラミングできるように改良したもの。
