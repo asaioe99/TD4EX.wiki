@@ -7,17 +7,17 @@ TD4EXとは、[「CPUの創りかた」](https://www.amazon.co.jp/CPU%E3%81%AE%E
 |-----------|-----------|-------------------------|
 |ADD  A, Im | 0000 #### | A = A + Im              |
 |MOV  A, B  | 0001 0000 | A = B                   |
-|IN   A,[Im]| 0010 #### | A = *Im                 |
+|READ A,[Im]| 0010 #### | A = *Im                 |
 |MOV  A, Im | 0011 #### | A = Im                  |
 |MOV  B, A  | 0100 0000 | B = A                   |
 |ADD  B, Im | 0101 #### | B = B + Im              |
-|RET  Im    | 0110 #### | PC = SP - Im            |
+|READ B,[Im]| 0110 #### | B = *Im            |
 |MOV  B, Im | 0111 #### | B = Im                  |
 |PUSH A     | 1000 0000 | *sp = A, sp--           |
-|OUT [A], Im| 1001 #### | *A = Im                 |
+|WRT [A], Im| 1001 #### | *A = Im                 |
 |POP  A     | 1010 0000 | A = *(sp+1), sp++       |
-|OUT [Im], A| 1011 #### | *Im = A                 |
-|CALL       | 1100 #### | *sp = pc, sp--          |
+|WRT [Im], A| 1011 #### | *Im = A                 |
+|ADDS       | 1100 #### | *sp = pc, sp--          |
 |JC   Im    | 1101 #### | if (c_flag==1) pc = Im  |
 |JNC  Im    | 1110 #### | if (c_flag==0) pc = Im  |
 |JMP  Im    | 1111 #### | pc = Im                 |
@@ -85,7 +85,7 @@ void LiquidCrystal_I2C::init_priv()
 0x0A in   A     , [0x01]
 0x0B add  A     ,  0x01
 0x0C jc   0x0F
-0x0D out  [0x01],  0x01
+0x0D wrt  [0x01],  0x01
 0x0E jmp   0x09
 0x0F push A    ,   0x0F
 ```
