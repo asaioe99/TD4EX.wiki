@@ -11,13 +11,13 @@ TD4EXとは、[「CPUの創りかた」](https://www.amazon.co.jp/CPU%E3%81%AE%E
 |MOV  A, Im | 0011 #### | A = Im                  |
 |MOV  B, A  | 0100 0000 | B = A                   |
 |ADD  B, Im | 0101 #### | B = B + Im              |
-|IN   B,[Im]| 0110 #### | B = *Im                 |
+|RET  Im    | 0110 #### | PC = SP - Im            |
 |MOV  B, Im | 0111 #### | B = Im                  |
 |PUSH A     | 1000 0000 | *sp = A, sp--           |
 |OUT [A], Im| 1001 #### | *A = Im                 |
 |POP  A     | 1010 0000 | A = *(sp+1), sp++       |
 |OUT [Im], A| 1011 #### | *Im = A                 |
-|ADDS       | 1100 #### | *(sp+1) += *(sp+2), sp++|
+|CALL       | 1100 #### | *sp = pc, sp--          |
 |JC   Im    | 1101 #### | if (c_flag==1) pc = Im  |
 |JNC  Im    | 1110 #### | if (c_flag==0) pc = Im  |
 |JMP  Im    | 1111 #### | pc = Im                 |
