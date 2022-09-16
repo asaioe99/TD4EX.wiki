@@ -80,3 +80,23 @@ ROMボードの製作費用や不具合を圧縮し、LCD上でプログラミ�
 - arduino Leonardo (https://www.amazon.co.jp/gp/product/B0786LJQ8K/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&psc=1)
 
 頑張れば１台1100円くらいで作れそう
+
+## ADDSのCALL化
+アイデアのみ。ret命令とかどうしようか。
+
+以下、CALL SUB
+```
+POP  A
+MOV  B, A
+POP  A
+ADD  A, 1
+JC   p2
+p1:
+ADD  B, 1
+ADD  A, 1
+JNC  p1
+p2:
+MOV  A, B
+PUSH A
+RET
+```
