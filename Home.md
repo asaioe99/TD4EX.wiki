@@ -70,7 +70,7 @@ void LiquidCrystal_I2C::init_priv()
 0x0E jnc  0x01
 0x0F push A, 0x0F
 ```
-サンプル１：54016点
+サンプル１：79398点
 ```
 0x00 add  A     ,  0x01
 0x01 jnc  0x00
