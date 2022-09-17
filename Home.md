@@ -17,7 +17,7 @@ TD4EXとは、[「CPUの創りかた」](https://www.amazon.co.jp/CPU%E3%81%AE%E
 |WRT [A], Im| 1001 #### | *A = Im                 |
 |POP  A     | 1010 0000 | A = *(sp+1), sp++       |
 |WRT [Im], A| 1011 #### | *Im = A                 |
-|ADDS       | 1100 #### | *sp = pc, sp--          |
+|ADDS       | 1100 #### |未実装         |
 |JC   Im    | 1101 #### | if (c_flag==1) pc = Im  |
 |JNC  Im    | 1110 #### | if (c_flag==0) pc = Im  |
 |JMP  Im    | 1111 #### | pc = Im                 |
