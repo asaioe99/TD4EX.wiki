@@ -7,7 +7,7 @@ TD4EXとは、[「CPUの創りかた」](https://www.amazon.co.jp/CPU%E3%81%AE%E
 |-----------|-----------|---------------------------|
 |ADD  A, Im | 0000 #### | A = A + Im                |
 |MOV  A, B  | 0001 0000 | A = B                     |
-|READ A,[Im]| 0010 #### | A = *Im                   |
+|READ A,[B] | 0010 #### | A = *B                    |
 |MOV  A, Im | 0011 #### | A = Im                    |
 |MOV  B, A  | 0100 0000 | B = A                     |
 |ADD  B, Im | 0101 #### | B = B + Im                |
