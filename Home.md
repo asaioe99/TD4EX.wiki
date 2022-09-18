@@ -4,23 +4,23 @@ TD4EXとは、[「CPUの創りかた」](https://www.amazon.co.jp/CPU%E3%81%AE%E
 # 使用方法
 ## 命令セット
 |命令|2進表現|備考|
-|-----------|-----------|-------------------------|
-|ADD  A, Im | 0000 #### | A = A + Im              |
-|MOV  A, B  | 0001 0000 | A = B                   |
-|READ A,[Im]| 0010 #### | A = *Im                 |
-|MOV  A, Im | 0011 #### | A = Im                  |
-|MOV  B, A  | 0100 0000 | B = A                   |
-|ADD  B, Im | 0101 #### | B = B + Im              |
-|IN   B     | 0110 #### | B = INPUT               |
-|MOV  B, Im | 0111 #### | B = Im                  |
-|PUSH A     | 1000 0000 | *sp = A, sp--           |
-|WRT [A], Im| 1001 #### | *A = Im                 |
-|POP  A     | 1010 0000 | A = *(sp+1), sp++       |
-|WRT [Im], A| 1011 #### | *Im = A                 |
-|OUT [Im]   | 1100 #### | output = *Im            |
-|JC   Im    | 1101 #### | if (c_flag==1) pc = Im  |
-|JNC  Im    | 1110 #### | if (c_flag==0) pc = Im  |
-|JMP  Im    | 1111 #### | pc = Im                 |
+|-----------|-----------|---------------------------|
+|ADD  A, Im | 0000 #### | A = A + Im                |
+|MOV  A, B  | 0001 0000 | A = B                     |
+|READ A,[Im]| 0010 #### | A = *Im                   |
+|MOV  A, Im | 0011 #### | A = Im                    |
+|MOV  B, A  | 0100 0000 | B = A                     |
+|ADD  B, Im | 0101 #### | B = B + Im                |
+|IN   B     | 0110 #### | B = INPUT(3bit:except MSB)|
+|MOV  B, Im | 0111 #### | B = Im                    |
+|PUSH A     | 1000 0000 | *sp = A, sp--             |
+|WRT [A], Im| 1001 #### | *A = Im                   |
+|POP  A     | 1010 0000 | A = *(sp+1), sp++         |
+|WRT [Im], A| 1011 #### | *Im = A                   |
+|OUT [Im]   | 1100 #### | output = *Im              |
+|JC   Im    | 1101 #### | if (c_flag==1) pc = Im    |
+|JNC  Im    | 1110 #### | if (c_flag==0) pc = Im    |
+|JMP  Im    | 1111 #### | pc = Im                   |
 
 ## 実行速度の変更について
 pin14をhighにすると1Hzとなり、lowだと最高速度（現状30Hz）
