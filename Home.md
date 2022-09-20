@@ -82,12 +82,12 @@ void LiquidCrystal_I2C::init_priv()
 0x07 jnc  6
 0x08 add  B ,  1
 0x09 jnc  1 
-0x0A read A , [1]
-0x0B add  A ,  1
+0x0A mod  B ,  1
+0x0B read A , [B]
 0x0C jc   F
 0x0D wrt [1],  A
 0x0E jmp  9
-0x0F push A,   F
+0x0F push A,   0b1000
 ```
 サンプル３：69648点
 ```
