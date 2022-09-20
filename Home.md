@@ -82,8 +82,8 @@ void LiquidCrystal_I2C::init_priv()
 0x07 jnc  6
 0x08 add  B ,  1
 0x09 jnc  1 
-0x0A mod  B ,  1
-0x0B read A , [B]
+0x0A mov  B ,  1
+0x0B read A , [B] + 1
 0x0C jc   F
 0x0D wrt [1],  A
 0x0E jmp  9
@@ -106,7 +106,7 @@ void LiquidCrystal_I2C::init_priv()
 0x0C wrt [F], A
 0x0D jmp  7
 0x0E wrt [F], A
-0x0F puch A + 1000
+0x0F push A + 1000
 ```
 
 # TD4EX2とは
